@@ -1,4 +1,13 @@
-# History
+﻿# History
+
+## 1.3.0
+
+- 2026-11-29: data services aligned to the shared architecture (`Fusi.Api.DataServices`):
+  - updated TaxoStore (3.1.0) and Iconclass (0.1.0).
+  - each data service is registered with `Add...Services(config)`, reading its own configuration section and connection string. `AddApplicationPart` is no longer required for the TaxoStore controllers.
+  - each data service initializes in the background, independently: the API starts at once, and the endpoints of a service return 503 until its data are ready. `StopOnInitializationFailure` is `false` for both, so that a failing service does not stop the API.
+  - new endpoints: `api/data-services/status` (status of all the data services), `health` (all health checks), `health/data` (data services only).
+  - Docker: mounted `./iconclass-data` at `/data/iconclass`, so that Iconclass can be seeded in the container.
 
 ## 1.2.0
 

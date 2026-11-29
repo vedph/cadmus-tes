@@ -8,6 +8,7 @@ using Cadmus.Core;
 using Cadmus.Core.Config;
 using Cadmus.Seed;
 using Cadmus.Tes.Services;
+using Fusi.Api.DataServices.Mvc;
 using Iconclass.Api.Controllers;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -21,7 +22,6 @@ using Serilog.Events;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using TaxoStore.Api.Controllers;
 using TaxoStore.Api.Controllers.Services;
 
 namespace CadmusTesApi;
@@ -65,36 +65,22 @@ public static class Program
         // previewer
         services.AddSingleton(p => ServiceConfigurator.GetPreviewer(p, config));
 
-        // TaxoStore (from wwwroot/taxo/trees.csv and nodes.csv)
-        services.AddTaxoStoreServices(options =>
-        {
-            string? connectionString = config.GetConnectionString("TaxoStore");
-            if (string.IsNullOrEmpty(connectionString))
-            {
-                throw new InvalidOperationException(
-                    "Connection string 'TaxoStore' not found.");
-            }
+        // data services (see Fusi.Api.DataServices): each reads its options
+        // from the homonymous configuration section and connection string,
+        // and registers its repository, controllers, status, health check,
+        // and background initialization, which seeds its data when missing
+        // without blocking the startup. Each initializes independently:
+        // until its data are ready, its endpoints return 503. These calls
+        // must precede AddControllersAsServices (see Main), so that their
+        // controllers are registered as services.
 
-            options.ConnectionString = connectionString;
+        // TaxoStore (section TaxoStore, ConnectionStrings:TaxoStore; seeded
+        // from wwwroot/taxo/*.csv only when the database is created)
+        services.AddTaxoStoreServices(config);
 
-            options.EnableAutoInitialization =
-                config.GetValue("TaxoStore:EnableAutoInitialization", true);
-
-            options.InitializationDelaySeconds =
-                config.GetValue("TaxoStore:InitializationDelaySeconds", 0);
-        });
-
-        // Iconclass
-        IConfigurationSection section = config.GetSection("Iconclass");
-        services.AddIconclassServices(options =>
-        {
-            options.ConnectionString = config.GetConnectionString("Iconclass");
-            options.DataDirectory = section["DataDirectory"];
-            options.Languages = section.GetSection("Languages").Get<string[]>();
-            options.InitializationDelaySeconds =
-                section.GetValue("InitializationDelaySeconds", 0);
-            options.WikidataUserAgent = section["WikidataUserAgent"];
-        });
+        // Iconclass (section Iconclass, ConnectionStrings:Iconclass; seeded
+        // from the data files in Iconclass:DataDirectory)
+        services.AddIconclassServices(config);
     }
 
     /// <summary>
@@ -131,12 +117,12 @@ public static class Program
 
             builder.Services.AddOpenApi();
 
-            // controllers from Cadmus.Api.Controllers
+            // controllers from libraries: Cadmus.Api.Controllers(.Import); the
+            // data services (TaxoStore, Iconclass) add their own controllers
+            // in ConfigureAppServices, before this call
             builder.Services.AddControllers()
                 .AddApplicationPart(typeof(ItemController).Assembly)
                 .AddApplicationPart(typeof(ThesaurusImportController).Assembly)
-                // TaxoStore
-                .AddApplicationPart(typeof(TaxoTreeController).Assembly)
                 .AddControllersAsServices();
 
             WebApplication app = builder.Build();
@@ -198,6 +184,11 @@ public static class Program
 
             // map controllers and Scalar API
             app.MapControllers();
+            // health checks: all (/health), and data services only (/health/data)
+            app.MapHealthChecks("/health");
+            app.MapDataServicesHealthChecks();
+            // status of all the data services (api/data-services/status)
+            app.MapDataServicesStatus();
             app.MapOpenApi();
             app.MapScalarApiReference(options =>
             {

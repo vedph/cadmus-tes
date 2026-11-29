@@ -18,10 +18,26 @@ Also, be sure to have run `buildnpub.ps1` for both local and remote NuGet feeds,
 Command:
 
 ```sh
-docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-tes-api:1.2.0 -t vedph2020/cadmus-tes-api:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-tes-api:1.3.0 -t vedph2020/cadmus-tes-api:latest --push .
 ```
 
 (replace with the current version).
+
+## Data Services
+
+The API integrates these data services (see `Fusi.Api.DataServices`), each registered with `Add...Services(config)`, which reads its options from the homonymous configuration section and its connection string from `ConnectionStrings`:
+
+| Service   | Endpoints           | Configuration                               | Data source                                                      |
+|-----------|---------------------|---------------------------------------------|------------------------------------------------------------------|
+| TaxoStore | `api/taxostore/...` | `TaxoStore`, `ConnectionStrings:TaxoStore`  | `wwwroot/taxo/*.csv`, imported only when the database is created |
+| Iconclass | `api/iconclass/...` | `Iconclass`, `ConnectionStrings:Iconclass`  | the [Iconclass data files](https://github.com/iconclass/data) in `Iconclass:DataDirectory` |
+
+Each service initializes in the background, independently of the others: the API starts at once, and the endpoints of a service return 503 (with `Retry-After` while initializing) until its data are ready. Seeding is idempotent: existing data are adopted, never overwritten. `StopOnInitializationFailure` is `false` for both, so that a failing service does not stop the API.
+
+- `api/data-services/status`: the status of all the data services.
+- `health`: all the health checks; `health/data`: the data services only (503 unless all are ready).
+
+In Docker, mount the Iconclass data files at `/data/iconclass` (see `docker-compose.yml`: `./iconclass-data`); otherwise Iconclass stays unavailable, while the rest of the API works.
 
 ## TES Parts
 
