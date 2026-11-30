@@ -1,5 +1,9 @@
 ﻿# History
 
+## 1.4.0
+
+- 2026-11-30: added Pleiades API.
+
 ## 1.3.0
 
 - 2026-11-29: data services aligned to the shared architecture (`Fusi.Api.DataServices`):

@@ -16,6 +16,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Pleiades.Api.Controllers;
 using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
@@ -81,6 +82,10 @@ public static class Program
         // Iconclass (section Iconclass, ConnectionStrings:Iconclass; seeded
         // from the data files in Iconclass:DataDirectory)
         services.AddIconclassServices(config);
+
+        // Pleiades (section Pleiades, ConnectionStrings:Pleiades; requires
+        // PostGIS; seeded from the binary dumps in Pleiades:DataDirectory)
+        services.AddPleiadesServices(config);
     }
 
     /// <summary>

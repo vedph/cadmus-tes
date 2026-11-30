@@ -31,6 +31,7 @@
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" />
 		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="Pleiades.Api.Controllers" />
 		<PackageReference Include="Polly" />
 		<PackageReference Include="Scalar.AspNetCore" />
 		<PackageReference Include="Serilog" />
