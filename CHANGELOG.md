@@ -1,5 +1,9 @@
 ﻿# History
 
+## 1.4.1
+
+- 2026-12-03: updated packages.
+
 ## 1.4.0
 
 - 2026-11-30: added Pleiades API.
