@@ -1,5 +1,7 @@
 ﻿# History
 
+- 2026-12-15: updated packages.
+
 ## 1.4.1
 
 - 2026-12-03: updated packages.
