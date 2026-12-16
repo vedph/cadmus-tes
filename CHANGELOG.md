@@ -1,5 +1,6 @@
 ﻿# History
 
+- 2026-12-15: updated packages adding security pipeline.
 - 2026-12-15: updated packages.
 
 ## 1.4.1
