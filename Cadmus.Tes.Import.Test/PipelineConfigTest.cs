@@ -1,3 +1,5 @@
+using Cadmus.General.Parts;
+using Cadmus.Import.Proteus;
 using Fusi.Tools.Configuration;
 using Proteus.Core.Regions;
 using System;
@@ -7,6 +9,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 
 namespace Cadmus.Tes.Import.Test;
 
@@ -91,6 +94,37 @@ public sealed class PipelineConfigTest
             .Select(t => t!)];
 
         Assert.Equal(tags.Count, tags.Distinct().Count());
+    }
+
+    [Theory]
+    [InlineData("Import-c.json")]
+    [InlineData("Dump-c-md.json")]
+    public async Task CultPipeline_Periods_AddsDatesPart(string fileName)
+    {
+        using JsonDocument doc = JsonDocument.Parse(
+            File.ReadAllText(Path.Combine(GetAssetsDir(), fileName)));
+        const string id = "it.vedph.entry-region-parser.xlsx.col-periods";
+        JsonElement p = doc.RootElement.GetProperty("entryRegionParsers")
+            .EnumerateArray().Single(e => e.GetProperty("id").GetString() == id);
+        IEntryRegionParser parser = CreateParser(id,
+            p.TryGetProperty("options", out JsonElement o) ? o : null);
+
+        // periods 5-6 and 22
+        CadmusEntrySetContext context = TestHelper.CreateContext();
+        for (int n = 1; n <= 22; n++)
+        {
+            await TestHelper.ParseColumnAsync(parser, context,
+                $"col-period_{n}", n is 5 or 6 or 22 ? "YES" : null);
+        }
+
+        AssertedHistoricalDatesPart part =
+            Assert.IsType<AssertedHistoricalDatesPart>(
+                Assert.Single(context.CurrentItem!.Parts));
+        Assert.Null(part.RoleId);
+        Assert.Equal([(-900, -851), (-475, -451)],
+            part.Dates.Select(d => ((int)d.A!.Value, (int)d.B!.Value)));
+        Assert.All(part.Dates, d =>
+            Assert.True(d.A!.IsApproximate && d.B!.IsApproximate));
     }
 
     [Theory]

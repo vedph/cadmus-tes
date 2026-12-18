@@ -15,6 +15,7 @@ namespace Cadmus.Tes.Import.Inscription;
 /// ID column is reached, an external link with the Pleiades ID is added for
 /// each of them, labelled with the name. If there is no Pleiades ID, the
 /// names are preserved as toponym links, whose GID is the name itself.
+/// The ancient name is optional: when missing, only the modern name is used.
 /// <para>Tag: <c>entry-region-parser.tes.col-place-links</c>.</para>
 /// </summary>
 /// <seealso cref="ColEntryRegionParser" />
@@ -75,7 +76,9 @@ public sealed class ColPlaceLinksEntryRegionParser : ColEntryRegionParser,
         {
             // names: store them for the Pleiades ID column
             case ORIGIN_ANCIENT_TAG:
-                if (CheckRequired(region, value)) context.Data[ANCIENT_KEY] = value!;
+                // optional: when missing, ensure that no name is left
+                if (value != null) context.Data[ANCIENT_KEY] = value;
+                else context.Data.Remove(ANCIENT_KEY);
                 return;
             case ORIGIN_MODERN_TAG:
                 if (CheckRequired(region, value)) context.Data[MODERN_KEY] = value!;

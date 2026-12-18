@@ -627,12 +627,20 @@
           "sortKey": "05"
         },
         {
+          "typeId": "it.vedph.asserted-historical-dates",
+          "name": "date(s)",
+          "description": "Historical dates.",
+          "colorKey": "E8A0B8",
+          "groupKey": "identity",
+          "sortKey": "06"
+        },
+        {
           "typeId": "it.vedph.comment",
           "name": "comment",
           "description": "Comment.",
           "colorKey": "A8D4A8",
           "groupKey": "content",
-          "sortKey": "06"
+          "sortKey": "07"
         },
         {
           "typeId": "it.vedph.note",
@@ -641,7 +649,7 @@
           "description": "Evidence note.",
           "colorKey": "A8D488",
           "groupKey": "content",
-          "sortKey": "07"
+          "sortKey": "08"
         },
         {
           "typeId": "it.vedph.note",
@@ -650,7 +658,7 @@
           "description": "Certainty note.",
           "colorKey": "A8B4A8",
           "groupKey": "content",
-          "sortKey": "08"
+          "sortKey": "09"
         },
         {
           "typeId": "it.vedph.note",
@@ -658,7 +666,7 @@
           "description": "Free text note.",
           "colorKey": "ECC4A0",
           "groupKey": "editorial",
-          "sortKey": "09"
+          "sortKey": "10"
         },
         {
           "typeId": "it.vedph.doc-references",
@@ -666,7 +674,7 @@
           "description": "Documental references.",
           "colorKey": "9CC894",
           "groupKey": "editorial",
-          "sortKey": "10"
+          "sortKey": "11"
         }
       ]
     }
@@ -961,6 +969,10 @@
         {
           "id": "bronze-300011497",
           "value": "bronze"
+        },
+        {
+          "id": "gold-300011021",
+          "value": "gold"
         },
         {
           "id": "iron-300011029",
@@ -1688,7 +1700,7 @@
       "entries": [
         {
           "id": "grc",
-          "value": "Greek"
+          "value": "Ancient Greek"
         },
         {
           "id": "la",
@@ -2887,7 +2899,7 @@
         },
         {
           "id": "grc",
-          "value": "Greek"
+          "value": "Ancient Greek"
         },
         {
           "id": "la",

@@ -257,6 +257,10 @@
         "value": "bronze"
       },
       {
+        "id": "gold-300011021",
+        "value": "gold"
+      },
+      {
         "id": "iron-300011029",
         "value": "iron"
       },
@@ -982,7 +986,7 @@
     "entries": [
       {
         "id": "grc",
-        "value": "Greek"
+        "value": "Ancient Greek"
       },
       {
         "id": "la",
@@ -2181,7 +2185,7 @@
       },
       {
         "id": "grc",
-        "value": "Greek"
+        "value": "Ancient Greek"
       },
       {
         "id": "la",

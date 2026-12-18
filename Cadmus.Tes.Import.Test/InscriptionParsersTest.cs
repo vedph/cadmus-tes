@@ -106,6 +106,57 @@ public sealed class ColPlaceLinksEntryRegionParserTest
     }
 
     [Fact]
+    public async Task Parse_NoAncientWithPleiades_AddsModernLinkOnly()
+    {
+        PinLinksPart part = (await ParseAsync(null, "Monte Casasia",
+            "places/462334"))!;
+
+        AssertedCompositeId link = Assert.Single(part.Links);
+        Assert.Equal("pleiades", link.Scope);
+        Assert.Equal("origin", link.Tag);
+        Assert.Equal("places/462334", link.Target!.Gid);
+        Assert.Equal("Monte Casasia", link.Target.Label);
+    }
+
+    [Fact]
+    public async Task Parse_NoAncientNoPleiades_AddsModernToponymOnly()
+    {
+        PinLinksPart part = (await ParseAsync(null, "Monte Casasia", null))!;
+
+        AssertedCompositeId link = Assert.Single(part.Links);
+        Assert.Equal("toponym-modern", link.Scope);
+        Assert.Equal("Monte Casasia", link.Target!.Gid);
+    }
+
+    [Theory]
+    [InlineData("col-site_of_origin_(ancient_name)", 0)]
+    [InlineData("col-site_of_origin_(modern_name)", 1)]
+    public async Task Parse_MissingName_LogsErrorOnlyIfRequired(string tag,
+        int expected)
+    {
+        ErrorCountLogger logger = new();
+        ColPlaceLinksEntryRegionParser parser = new() { Logger = logger };
+
+        await TestHelper.ParseColumnAsync(parser, TestHelper.CreateContext(),
+            tag, null);
+
+        Assert.Equal(expected, logger.ErrorCount);
+    }
+
+    [Fact]
+    public async Task Parse_NoAncient_DropsPreviousAncient()
+    {
+        CadmusEntrySetContext context = TestHelper.CreateContext();
+        context.Data[ColPlaceLinksEntryRegionParser.ANCIENT_KEY] = "Syracusae";
+
+        await TestHelper.ParseColumnAsync(new ColPlaceLinksEntryRegionParser(),
+            context, "col-site_of_origin_(ancient_name)", null);
+
+        Assert.False(context.Data.ContainsKey(
+            ColPlaceLinksEntryRegionParser.ANCIENT_KEY));
+    }
+
+    [Fact]
     public async Task Parse_Nothing_NoPart()
     {
         Assert.Null(await ParseAsync(null, null, null));

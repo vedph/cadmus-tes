@@ -101,7 +101,7 @@ A resource is any generic resource present in a site: a source of materials, a p
 | ------------ | -------------- | ----------- | --------------------------------- | --------------------------------------- | ----------------------------- |
 | categories   | ins-fn ins-lng |             | art-type art-mat art-ctx evidence | site-type site-feats evidence           | cult-type cult-feats evidence |
 | comment      | X              |             | X                                 | X                                       | X                             |
-| dates        | X              |             | X                                 | X                                       |                               |
+| dates        | X              |             | X                                 | X                                       | X                             |
 | fragments    | X              |             |                                   |                                         |                               |
 | links        | X              | X           | X                                 | X                                       | X                             |
 | locations    | X              |             | X                                 | X                                       |                               |
@@ -272,7 +272,7 @@ Move-Item "D:\Projects\Cadmus\Tes\CadmusTes\tes-tool\bin\Debug\net11.0\tes-log*.
 
 (3) **C** (`Date notAfter`)\*: a numeric value representing a year for the to-date, negative if BC. ▶️ `AssertedHistoricalDatesPart.dates` as a range B-C.
 
-(4) **D** (`Site of origin (ancient name)`)\*: the ancient name of the site of origin (e.g. `Syracusae`). This is imported together with E and F.
+(4) **D** (`Site of origin (ancient name)`): the ancient name of the site of origin (e.g. `Syracusae`). This is imported together with E and F.
 
 (5) **E** (`Site of origin (modern name)`)\*: the modern name of the site of origin (e.g. `Siracusa`). This is imported together with D and F.
 
@@ -583,7 +583,7 @@ Columns 16-23 are booleans targeting 📚 `categories_cult-feats@en` for ▶️ 
 
 (23) **W** (`epigraphical_evidence`): → `epigraphical-evidence`.
 
-(24-45) **X-AS** (`period_1` … `period_22`): ▶️ A labelled chronology block in `CommentPart.text`: list each computed approximate range separately.
+(24-45) **X-AS** (`period_1` … `period_22`): ▶️ `AssertedHistoricalDatesPart.Dates[].a.value/b.value`: as above.
 
 (46) **AT** (`source_ids`): ❌
 

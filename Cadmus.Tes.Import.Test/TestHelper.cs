@@ -2,8 +2,10 @@ using Cadmus.Core;
 using Cadmus.Import.Excel;
 using Cadmus.Import.Proteus;
 using Cadmus.Tes.Parts;
+using Microsoft.Extensions.Logging;
 using Proteus.Core.Entries;
 using Proteus.Core.Regions;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -11,6 +13,25 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Cadmus.Tes.Import.Test;
+
+/// <summary>
+/// Logger counting the errors it receives.
+/// </summary>
+internal sealed class ErrorCountLogger : ILogger
+{
+    public int ErrorCount { get; private set; }
+
+    public IDisposable? BeginScope<TState>(TState state)
+        where TState : notnull => null;
+
+    public bool IsEnabled(LogLevel logLevel) => true;
+
+    public void Log<TState>(LogLevel logLevel, EventId eventId, TState state,
+        Exception? exception, Func<TState, Exception?, string> formatter)
+    {
+        if (logLevel >= LogLevel.Error) ErrorCount++;
+    }
+}
 
 /// <summary>
 /// Helpers for testing TES column and row entry region parsers.

@@ -1,6 +1,12 @@
 ﻿# History
 
-- 2026-12-15: updated packages adding security pipeline.
+- 2026-12-18:
+  - updated packages.
+  - updated thesauri.
+- 2026-12-15:
+  - updated packages adding security pipeline.
+  - added dates part to cult item to be able to import structured dates from periods.
+  - NuGet trusted platform publishing.
 - 2026-12-15: updated packages.
 
 ## 1.4.1

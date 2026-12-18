@@ -141,11 +141,7 @@
       }
     },
     {
-      "id": "it.vedph.entry-region-parser.xlsx.col-periods",
-      "options": {
-        "target": "Comment",
-        "heading": "Chronology"
-      }
+      "id": "it.vedph.entry-region-parser.xlsx.col-periods"
     },
     {
       "id": "it.vedph.entry-region-parser.xlsx.col-note",
