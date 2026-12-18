@@ -22,6 +22,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- linked rather than referencing the CLI project, which in Release
+		     depends on the packaged version of the import library -->
+		<Compile Include="..\tes-tool\Services\ItemIdPrepass.cs" Link="ItemIdPrepass.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<Using Include="Xunit" />
 	</ItemGroup>
 

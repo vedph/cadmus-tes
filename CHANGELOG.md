@@ -3,6 +3,7 @@
 - 2026-12-18:
   - updated packages.
   - updated thesauri.
+  - CLI import: collect the IDs of all the items before running an item pipeline, so that links between items of the same file are resolved at the first run.
 - 2026-12-15:
   - updated packages adding security pipeline.
   - added dates part to cult item to be able to import structured dates from periods.

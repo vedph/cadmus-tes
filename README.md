@@ -150,15 +150,17 @@ Pipelines are in `tes-tool/Assets`, named `Dump-X-md.json` (Markdown dump for di
 | `c`  | `tes-cults.xlsx`       | cult items                                 | `item-ids-c.json` |
 | `a`  | `tes-artifacts.xlsx`   | artifact items                             | `item-ids-a.json` |
 
-> ⚠️ Item pipelines save an `item-ids-X.json` file (in the dump folder) with the item GUIDs and their EIDs, which is used to resolve internal links in the next passes. Before running a pipeline, copy the item IDs files it needs into the pipeline folder: the CLI loads all the `item-ids*.json` files found there.
+> ⚠️ Item pipelines save an `item-ids-X.json` file (in the dump folder) with the item GUIDs and their EIDs, which is used to resolve internal links in the next passes. The CLI loads all the `item-ids*.json` files found in the pipeline folder: if this is not the dump folder, before running a pipeline copy there the item IDs files it needs.
 
-Item IDs are reused: when an item's EID is found in its own item IDs file (e.g. `item-ids-c.json` for cults), the item and its metadata part get the GUIDs from that file. So, if you run a dump before the corresponding import, and copy its item IDs file into the pipeline folder, the import will produce exactly the same GUIDs. This is required for cults, which link to other cults possibly coming later in the same file. So the recommended order is:
+Item IDs are reused: when an item's EID is found in its own item IDs file (e.g. `item-ids-c.json` for cults), the item and its metadata part get the GUIDs from that file. So, if you run a dump before the corresponding import, and copy its item IDs file into the pipeline folder, the import will produce exactly the same GUIDs. The file is not required the first time: before running an item pipeline, the CLI collects the IDs of all the items in its source file, reusing those found in its item IDs file (if any), and assigning new ones to the others. So, items can link to any other item in the same file (as cults do), whatever their order. Only EIDs shared by several items in the same file are excluded: these items always get new IDs, and cannot be linked.
 
-1. `Dump-s-md` → copy `item-ids-s.json`; `Import-s`.
-2. `Import-r`, `Import-rp`, `Import-rm`, `Import-rs` (they need `item-ids-s.json` and merge their part into the existing site item).
-3. `Dump-c-md` → copy `item-ids-c.json`; `Import-c` (needs `item-ids-s.json` and `item-ids-c.json`).
-4. `Dump-a-md` → copy `item-ids-a.json`; `Import-a` (needs `item-ids-s.json`).
-5. `Dump-i-md` → copy `item-ids-i.json`; `Import-i`.
+Instead, the item IDs of _other_ files must already be there, so sites must come first. The recommended order, for both `Dump-X-md` and `Import-X`, is:
+
+1. `s`.
+2. `r`, `rp`, `rm`, `rs` (they need `item-ids-s.json` and merge their part into the existing site item).
+3. `c` (needs `item-ids-s.json`).
+4. `a` (needs `item-ids-s.json`).
+5. `i`.
 
 ▶️ (3) finally, index the imported database:
 

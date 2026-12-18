@@ -18,7 +18,7 @@ namespace Tes.Cli.Services;
 
 internal static class PipelineFactoryProvider
 {
-    private static IHost GetHost(string config)
+    private static IHost GetHost(string config, bool isLogEnabled)
     {
         string logFilePath = Path.Combine(
               Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? "",
@@ -54,21 +54,27 @@ internal static class PipelineFactoryProvider
                 logging.ClearProviders();
             })
             .UseSerilog((hostingContext, services, loggerConfiguration)
-                => loggerConfiguration
-                // .ReadFrom.Configuration(hostingContext.Configuration)
-                .Enrich.FromLogContext()
-                .WriteTo.File(logFilePath, rollingInterval: RollingInterval.Day),
+                =>
+                {
+                    loggerConfiguration.Enrich.FromLogContext();
+                    if (isLogEnabled)
+                    {
+                        loggerConfiguration.WriteTo.File(logFilePath,
+                            rollingInterval: RollingInterval.Day);
+                    }
+                },
                     writeToProviders: true)
             // extension method from Fusi library
             .AddInMemoryJson(config)
             .Build();
     }
 
-    public static IEntryPipelineFactory GetFactory(string config)
+    public static IEntryPipelineFactory GetFactory(string config,
+        bool isLogEnabled = true)
     {
         ArgumentNullException.ThrowIfNull(config);
 
-        return new EntryPipelineFactory(GetHost(config))
+        return new EntryPipelineFactory(GetHost(config, isLogEnabled))
         {
             ConnectionString = ConfigurationService.Configuration
                 .GetConnectionString("Default")
