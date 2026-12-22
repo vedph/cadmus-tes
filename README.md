@@ -6,19 +6,17 @@ Backend for the Cadmus TES project.
 
 - `vedph2020/cadmus-tes-api`
 
-🐋 Before creating Docker images, ensure you have a buildx builder instance running that supports multi-arch and that you have run `buildnpub.ps1` publishing NuGet packages:
+🐋 Before creating Docker images, ensure you have a buildx builder instance running that supports multi-arch and that you have published the NuGet packages:
 
 ```sh
 docker buildx create --use --name multi-arch-builder || docker buildx use multi-arch-builder
 docker buildx inspect --bootstrap
 ```
 
-Also, be sure to have run `buildnpub.ps1` for both local and remote NuGet feeds, so that the .NET CLI can restore all dependencies.
-
 Command:
 
 ```sh
-docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-tes-api:1.4.2 -t vedph2020/cadmus-tes-api:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 --build-context local-nuget=C:\Projects\_NuGet -t vedph2020/cadmus-tes-api:1.4.2 -t vedph2020/cadmus-tes-api:latest --push .
 ```
 
 (replace with the current version).
