@@ -1,5 +1,7 @@
 ﻿# History
 
+## 1.4.2
+
 - 2026-12-18:
   - updated packages.
   - updated thesauri.
