@@ -1,0 +1,18 @@
+{
+  "parts": {
+    "it.vedph.tes.site-resources": {
+      "thesauriIds": [
+        "site-resource-types",
+        "site-resource-tags",
+        "site-resource-features",
+        "geo-location-tags",
+        "assertion-tags",
+        "doc-reference-types",
+        "doc-reference-tags",
+        "asserted-historical-date-tags",
+        "site-resource-count-ids",
+        "site-resource-count-tags"
+      ]
+    }
+  }
+}
